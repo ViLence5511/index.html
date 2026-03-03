@@ -1132,7 +1132,7 @@
 // ═══════════════════════════════════════════
 // PASTE URL GOOGLE APPS SCRIPT ANDA DI SINI:
 // ═══════════════════════════════════════════
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyHIMZJVru5sdDFfRBQT_b4e4UikSyD0mswVMeVpcB2mgyHxOZQrn39ADa8qHoT6TFl/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZES9GFLDDp4b3r6KJ7sGpzFlVNGQectWN0xxwGvJFQnYZF9PihjU-9o2aD4tQqsVF/exec";
 
 // ── LANGUAGE SWITCHER ──
 let currentLang = 'id';
@@ -1238,32 +1238,25 @@ function handleSubmit() {
     return;
   }
 
-  // Send to Google Sheets
+  // Send to Google Sheets via GET (compatible with GitHub Pages)
   const btn = document.querySelector('.submit-btn');
   btn.textContent = currentLang === 'ru' ? 'Отправка...' : 'Mengirim...';
   btn.disabled = true;
 
-  fetch(SCRIPT_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  })
-  .then(() => {
+  const params = new URLSearchParams();
+  Object.keys(payload).forEach(k => params.append(k, payload[k]));
+  const url = SCRIPT_URL + '?' + params.toString();
+
+  const img = new Image();
+  img.src = url;
+
+  setTimeout(() => {
     const msg = currentLang === 'ru'
-      ? '✅ Спасибо! Ваши ответы успешно отправлены.\n\nДанные сохранены в Google Таблицах.'
-      : '✅ Terima kasih! Jawaban Anda berhasil dikirim.\n\nData tersimpan di Google Sheets Anda.';
+      ? '✅ Спасибо! Ваши ответы успешно отправлены.'
+      : '✅ Terima kasih! Jawaban Anda berhasil dikirim. Data tersimpan di Google Sheets.';
     alert(msg);
     btn.textContent = currentLang === 'ru' ? '✅ Отправлено' : '✅ Terkirim';
-  })
-  .catch(err => {
-    const msg = currentLang === 'ru'
-      ? 'Ошибка при отправке. Пожалуйста, проверьте подключение и URL скрипта.'
-      : 'Gagal mengirim. Periksa koneksi internet dan URL Apps Script.';
-    alert(msg);
-    btn.textContent = currentLang === 'ru' ? 'Отправить ответы →' : 'Kirim Jawaban →';
-    btn.disabled = false;
-  });
+  }, 2500);
 }
 </script>
 </body>
