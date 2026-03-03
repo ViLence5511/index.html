@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuesioner / Анкета — Diplomasi Kebudayaan Indonesia-Rusia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --red: #c0392b;
+    --gold: #b8860b;
+    --green: #1a6b3c;
+    --cream: #faf8f3;
+    --paper: #f5f1e8;
+    --border: #d4c9a8;
+    --muted: #7a6e5a;
+    --white: #ffffff;
+    --shadow: 0 2px 20px rgba(26,26,46,0.08);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── LANGUAGE SWITCHER ── */
+  .lang-bar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .lang-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    border-bottom: 3px solid transparent;
+  }
+  .lang-btn:hover { color: rgba(255,255,255,0.85); }
+  .lang-btn.active {
+    color: var(--white);
+    border-bottom: 3px solid var(--gold);
+  }
+  .lang-divider { color: rgba(255,255,255,0.2); font-size: 18px; }
+  .flag-mini {
+    display: inline-flex;
+    width: 22px;
+    height: 15px;
+    border-radius: 2px;
+    overflow: hidden;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .flag-mini span { flex: 1; display: block; }
+  .fi-top { background: #ce1126; }
+  .fi-bot { background: #fff; }
+  .fr-top { background: #fff; }
+  .fr-mid { background: #0039a6; }
+  .fr-bot { background: #d52b1e; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap { height: 3px; background: #e8e2d5; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    width: 0%;
+    transition: width 0.3s;
+  }
+
+  /* ── HEADER ── */
+  .header-banner {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 55%, #0f3460 100%);
+    padding: 44px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-banner::before {
+    content:'';
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,0.012) 40px,rgba(255,255,255,0.012) 80px);
+  }
+  .flag-pair {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .flag-big {
+    display: flex;
+    width: 52px;
+    height: 35px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-direction: column;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+  .flag-big span { flex:1; display:block; }
+  .cross-big { color: rgba(255,255,255,0.35); font-size: 22px; }
+  .header-inst {
+    color: rgba(255,255,255,0.5);
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(15px, 2.8vw, 24px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.35;
+    max-width: 680px;
+    margin: 0 auto 14px;
+  }
+  .header-sub { color: rgba(255,255,255,0.5); font-size: 12px; font-style: italic; }
+
+  /* ── MAIN ── */
+  .main { max-width: 760px; margin: 0 auto; padding: 28px 16px 80px; }
+
+  /* ── CONSENT ── */
+  .consent-card {
+    background: var(--white);
+    border-radius: 12px;
+    border-left: 5px solid var(--green);
+    padding: 26px 30px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .consent-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .consent-card p { font-size: 13.5px; line-height: 1.8; color: #4a4035; margin-bottom: 7px; }
+  .consent-card p:last-child { margin-bottom: 0; }
+
+  /* ── SECTION HEADER ── */
+  .sec-header {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 10px 10px 0 0;
+    padding: 16px 26px;
+    margin-top: 32px;
+  }
+  .sec-header.green  { background: linear-gradient(135deg,#1a3c2e,#1a6b3c); }
+  .sec-header.red    { background: linear-gradient(135deg,#6b1a1a,#c0392b); }
+  .sec-header.gold   { background: linear-gradient(135deg,#4a3800,#b8860b); }
+  .sec-header.dark2  { background: linear-gradient(135deg,#1a1a2e,#2c3e50); }
+  .sec-header .sec-num {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 300; margin-bottom: 4px;
+  }
+  .sec-header h2 { font-family: 'Playfair Display', serif; font-size: 17px; line-height: 1.3; }
+  .sec-header p  { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 5px; font-style: italic; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border-radius: 0 0 12px 12px;
+    padding: 26px 26px;
+    box-shadow: var(--shadow);
+  }
+  .sub-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px; font-weight: 600;
+    color: var(--red); letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 14px; padding-bottom: 7px;
+    border-bottom: 1px solid var(--border);
+  }
+  hr.div { border:none; border-top: 1px dashed var(--border); margin: 18px 0; }
+
+  /* ── QUESTION ── */
+  .question { margin-bottom: 20px; }
+  .question:last-child { margin-bottom: 0; }
+  .q-label { font-size: 13.5px; line-height: 1.65; color: var(--ink); margin-bottom: 10px; }
+  .q-num {
+    display: inline-block; background: var(--ink); color: var(--gold);
+    font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px;
+    margin-right: 7px; letter-spacing: 0.5px; vertical-align: middle;
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 7px; }
+  .options.row { flex-direction: row; flex-wrap: wrap; gap: 7px; }
+  .opt-label {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 13px; border: 1.5px solid var(--border); border-radius: 8px;
+    cursor: pointer; transition: all 0.15s; font-size: 13px; color: #3a3228;
+    background: var(--cream);
+  }
+  .opt-label:hover { border-color: var(--red); background: #fdf5f4; }
+  .opt-label:has(input:checked) { border-color: var(--red); background: #fff5f4; }
+  .opt-label input { accent-color: var(--red); width: 15px; height: 15px; flex-shrink: 0; }
+
+  /* ── TABLES ── */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* FREQUENCY */
+  .freq-table { width:100%; border-collapse:collapse; font-size:13px; min-width:500px; }
+  .freq-table thead tr { background:#2c3e50; color:#fff; }
+  .freq-table thead th {
+    padding:9px 7px; text-align:center; font-weight:400; font-size:11.5px;
+    font-family:'Source Serif 4',serif;
+  }
+  .freq-table thead th:first-child { text-align:left; padding-left:13px; }
+  .freq-table tbody tr { border-bottom:1px solid var(--border); }
+  .freq-table tbody tr:last-child { border-bottom:none; }
+  .freq-table tbody tr:hover { background:var(--cream); }
+  .freq-table td { padding:11px 7px; text-align:center; vertical-align:middle; }
+  .freq-table td:first-child { text-align:left; padding-left:13px; line-height:1.5; }
+  .freq-table input[type=radio] { accent-color:#2c3e50; width:15px; height:15px; cursor:pointer; }
+
+  /* LIKERT */
+  .likert-table { width:100%; border-collapse:collapse; font-size:13px; min-width:500px; }
+  .likert-table thead tr { background:var(--ink); color:#fff; }
+  .likert-table thead th {
+    padding:9px 7px; text-align:center; font-weight:400; font-size:11.5px;
+    font-family:'Source Serif 4',serif;
+  }
+  .likert-table thead th:first-child { text-align:left; padding-left:13px; }
+  .likert-table tbody tr { border-bottom:1px solid var(--border); }
+  .likert-table tbody tr:last-child { border-bottom:none; }
+  .likert-table tbody tr:hover { background:var(--cream); }
+  .likert-table tbody tr.reversed { background:#fff8f8; }
+  .likert-table td { padding:11px 7px; text-align:center; vertical-align:middle; }
+  .likert-table td:first-child { text-align:left; padding-left:13px; line-height:1.5; }
+  .likert-table input[type=radio] { accent-color:var(--red); width:15px; height:15px; cursor:pointer; }
+  .scale-legend {
+    display:flex; justify-content:space-between; font-size:11px; color:var(--muted);
+    margin-bottom:8px; font-style:italic; padding:0 3px;
+  }
+  .rev-note { font-size:11px; color:#999; font-style:italic; margin-left:4px; }
+
+  /* YES/NO */
+  .yn-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .yn-table thead tr { background:var(--green); color:#fff; }
+  .yn-table thead th {
+    padding:9px 13px; font-weight:400; font-size:12px;
+    font-family:'Source Serif 4',serif;
+  }
+  .yn-table thead th:first-child { text-align:left; }
+  .yn-table thead th:not(:first-child) { text-align:center; width:80px; }
+  .yn-table tbody tr { border-bottom:1px solid var(--border); }
+  .yn-table tbody tr:last-child { border-bottom:none; }
+  .yn-table tbody tr:hover { background:var(--cream); }
+  .yn-table td { padding:11px 13px; vertical-align:middle; }
+  .yn-table td:not(:first-child) { text-align:center; }
+  .yn-table input[type=radio] { accent-color:var(--green); width:15px; height:15px; cursor:pointer; }
+
+  /* ── NOTE ── */
+  .note {
+    font-size:12px; color:var(--muted); font-style:italic;
+    padding:7px 11px; background:var(--cream); border-radius:6px;
+    border-left:3px solid var(--gold); margin-top:8px;
+  }
+
+  /* ── TEXT INPUTS ── */
+  textarea {
+    width:100%; min-height:88px;
+    border:1.5px solid var(--border); border-radius:8px;
+    padding:11px 13px; font-family:'Source Serif 4',serif; font-size:13.5px;
+    color:var(--ink); background:var(--cream); resize:vertical; line-height:1.6;
+    transition:border-color 0.2s;
+  }
+  textarea:focus { outline:none; border-color:var(--red); background:#fff; }
+  textarea::placeholder { color:#b0a48a; font-style:italic; }
+  .text-input {
+    width:100%; border:1.5px solid var(--border); border-radius:8px;
+    padding:9px 13px; font-family:'Source Serif 4',serif; font-size:13.5px;
+    color:var(--ink); background:var(--cream); transition:border-color 0.2s; margin-top:6px;
+  }
+  .text-input:focus { outline:none; border-color:var(--red); background:#fff; }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px; }
+  .contact-grid label { font-size:13px; color:var(--muted); display:block; margin-bottom:3px; }
+
+  /* ── BADGE ── */
+  .badge {
+    display:inline-block; font-size:10px; padding:2px 7px;
+    border-radius:10px; font-weight:600; margin-left:5px; vertical-align:middle;
+  }
+  .b-opt { background:#e8f5e9; color:#1a6b3c; }
+
+  /* ── SUBMIT ── */
+  .submit-section { text-align:center; padding:36px 0 20px; }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--red), #8b1a1a);
+    color:#fff; border:none; padding:15px 50px; border-radius:50px;
+    font-family:'Playfair Display',serif; font-size:15px; font-weight:600;
+    cursor:pointer; box-shadow:0 4px 20px rgba(192,57,43,0.35); transition:all 0.2s;
+  }
+  .submit-btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(192,57,43,0.45); }
+  .submit-note { font-size:12px; color:var(--muted); margin-top:12px; font-style:italic; }
+
+  /* ── INTEGRATION BOX ── */
+  .integration-box {
+    background: #1a1a2e;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 32px 0 16px;
+    border: 1px solid rgba(184,134,11,0.3);
+  }
+  .integration-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  .integration-box p { color: rgba(255,255,255,0.7); font-size: 13px; line-height: 1.7; margin-bottom: 8px; }
+  .integration-box code {
+    display: block;
+    background: #0d0d1a;
+    color: #7ec8e3;
+    font-family: monospace;
+    font-size: 12px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 10px 0;
+    overflow-x: auto;
+    white-space: pre;
+    border: 1px solid rgba(255,255,255,0.08);
+    line-height: 1.6;
+  }
+  .step-list { list-style: none; counter-reset: steps; }
+  .step-list li {
+    counter-increment: steps;
+    padding: 6px 0 6px 32px;
+    position: relative;
+    color: rgba(255,255,255,0.75);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    position: absolute; left: 0; top: 6px;
+    width: 22px; height: 22px;
+    background: var(--gold); color: var(--ink);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .copy-btn {
+    background: rgba(184,134,11,0.2);
+    color: var(--gold);
+    border: 1px solid rgba(184,134,11,0.4);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Source Serif 4', serif;
+    margin-top: 6px;
+  }
+  .copy-btn:hover { background: rgba(184,134,11,0.35); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align:center; padding:22px; font-size:11px;
+    color:var(--muted); border-top:1px solid var(--border); margin-top:12px;
+  }
+
+  /* ── NAV DOTS ── */
+  .nav-dots {
+    position:fixed; right:14px; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:6px; z-index:50;
+  }
+  .ndot {
+    width:7px; height:7px; border-radius:50%; background:var(--border);
+    border:none; cursor:pointer; transition:all 0.2s; padding:0;
+  }
+  .ndot.on { background:var(--red); transform:scale(1.5); }
+  @media(max-width:880px){ .nav-dots{display:none;} }
+  @media(max-width:520px){
+    .card,.consent-card{padding:18px 14px;}
+    .sec-header{padding:14px 18px;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+
+  /* ── LANG HIDE ── */
+  [data-id], [data-ru] { }
+  .ru-text { display: none; }
+  .id-text { display: inline; }
+  body.ru .ru-text { display: inline; }
+  body.ru .id-text { display: none; }
+  /* block-level lang */
+  .ru-block { display: none; }
+  .id-block { display: block; }
+  body.ru .ru-block { display: block; }
+  body.ru .id-block { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ══ LANGUAGE BAR ══ -->
+<div class="lang-bar" id="langBar">
+  <button class="lang-btn active" id="btnID" onclick="setLang('id')">
+    <span class="flag-mini"><span class="fi-top"></span><span class="fi-bot"></span></span>
+    Bahasa Indonesia
+  </button>
+  <span class="lang-divider">|</span>
+  <button class="lang-btn" id="btnRU" onclick="setLang('ru')">
+    <span class="flag-mini"><span class="fr-top"></span><span class="fr-mid"></span><span class="fr-bot"></span></span>
+    Русский язык
+  </button>
+</div>
+
+<div class="progress-wrap"><div class="progress-fill" id="pbar"></div></div>
+
+<!-- ══ NAV DOTS ══ -->
+<div class="nav-dots" id="navDots">
+  <button class="ndot on" onclick="goSec(0)"></button>
+  <button class="ndot" onclick="goSec(1)"></button>
+  <button class="ndot" onclick="goSec(2)"></button>
+  <button class="ndot" onclick="goSec(3)"></button>
+  <button class="ndot" onclick="goSec(4)"></button>
+  <button class="ndot" onclick="goSec(5)"></button>
+  <button class="ndot" onclick="goSec(6)"></button>
+</div>
+
+<!-- ══ HEADER ══ -->
+<div class="header-banner">
+  <div class="flag-pair">
+    <div class="flag-big"><span class="fi-top"></span><span class="fi-bot"></span></div>
+    <span class="cross-big">✕</span>
+    <div class="flag-big"><span class="fr-top"></span><span class="fr-mid"></span><span class="fr-bot"></span></div>
+  </div>
+  <div class="header-inst">
+    <span class="id-text">Universitas Federal Kazan · Institut Hubungan Internasional</span>
+    <span class="ru-text">Казанский Федеральный Университет · Институт Международных Отношений</span>
+  </div>
+  <div class="header-title">
+    <span class="id-text">Diplomasi Kebudayaan sebagai Instrumen Strategis untuk Memperkuat Hubungan antara Indonesia dan Rusia dalam Konteks Dunia Multipolar</span>
+    <span class="ru-text">Культурная дипломатия как стратегический инструмент укрепления отношений между Индонезией и Россией в условиях формирующегося многополярного мира</span>
+  </div>
+  <div class="header-sub">
+    <span class="id-text">Kuesioner Penelitian Skripsi · Vardana R.K. · 2026</span>
+    <span class="ru-text">Анкета для выпускной квалификационной работы · Vardana R.K. · 2026</span>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SEC 0 — CONSENT -->
+<!-- ══════════════════════════════════════════ -->
+<div id="sec0">
+  <div class="consent-card" style="margin-top:26px;">
+    <!-- ID -->
+    <div class="id-block">
+      <h3>📋 Informasi dan Persetujuan Responden</h3>
+      <p>Kuesioner ini merupakan bagian dari penelitian skripsi Program Studi Hubungan Internasional, Universitas Federal Kazan. Penelitian ini bertujuan mengukur efektivitas diplomasi kebudayaan Indonesia-Rusia dalam membentuk persepsi publik.</p>
+      <p>Kuesioner terdiri dari <strong>6 bagian utama</strong> dan membutuhkan waktu <strong>±10–15 menit</strong>. Tidak ada jawaban benar atau salah. Seluruh data dijaga kerahasiaannya dan hanya digunakan untuk keperluan akademis.</p>
+      <p>Dengan mengisi kuesioner ini, Anda menyatakan <strong>bersedia berpartisipasi secara sukarela</strong> dalam penelitian ini.</p>
+    </div>
+    <!-- RU -->
+    <div class="ru-block">
+      <h3>📋 Информация и согласие респондента</h3>
+      <p>Данная анкета является частью выпускной квалификационной работы по направлению «Международные отношения» Казанского федерального университета. Исследование направлено на изучение эффективности культурной дипломатии Индонезии и России в формировании общественного восприятия.</p>
+      <p>Анкета состоит из <strong>6 основных разделов</strong> и занимает около <strong>10–15 минут</strong>. Правильных или неправильных ответов нет. Все данные строго конфиденциальны и используются исключительно в научных целях.</p>
+      <p>Заполняя данную анкету, вы подтверждаете своё <strong>добровольное согласие</strong> на участие в исследовании.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SEC 1 — DEMOGRAPHICS -->
+<!-- ══════════════════════════════════════════ -->
+<div id="sec1">
+  <div class="sec-header">
+    <div class="sec-num">
+      <span class="id-text">Bagian II</span>
+      <span class="ru-text">Раздел II</span>
+    </div>
+    <h2>
+      <span class="id-text">Data Demografis Responden</span>
+      <span class="ru-text">Демографические данные респондента</span>
+    </h2>
+    <p>
+      <span class="id-text">Informasi ini digunakan untuk analisis statistik deskriptif. Semua jawaban bersifat anonim.</span>
+      <span class="ru-text">Эти данные используются для описательного статистического анализа. Все ответы анонимны.</span>
+    </p>
+  </div>
+  <div class="card">
+
+    <div class="question">
+      <div class="q-label">
+        <span class="q-num">D1</span>
+        <span class="id-text">Jenis Kelamin</span>
+        <span class="ru-text">Пол</span>
+      </div>
+      <div class="options row">
+        <label class="opt-label"><input type="radio" name="d1" value="L">
+          <span><span class="id-text">Laki-laki</span><span class="ru-text">Мужской</span></span></label>
+        <label class="opt-label"><input type="radio" name="d1" value="P">
+          <span><span class="id-text">Perempuan</span><span class="ru-text">Женский</span></span></label>
+        <label class="opt-label"><input type="radio" name="d1" value="X">
+          <span><span class="id-text">Tidak ingin menyebutkan</span><span class="ru-text">Не хочу указывать</span></span></label>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="question">
+      <div class="q-label">
+        <span class="q-num">D2</span>
+        <span class="id-text">Usia</span>
+        <span class="ru-text">Возраст</span>
+      </div>
+      <div class="options row">
+        <label class="opt-label"><input type="radio" name="d2" value="18-22"><span>18–22</span></label>
+        <label class="opt-label"><input type="radio" name="d2" value="23-27"><span>23–27</span></label>
+        <label class="opt-label"><input type="radio" name="d2" value="28-35"><span>28–35</span></label>
+        <label class="opt-label"><input type="radio" name="d2" value="36-45"><span>36–45</span></label>
+        <label class="opt-label"><input type="radio" name="d2" value="45+">
+          <span><span class="id-text">&gt; 45 tahun</span><span class="ru-text">&gt; 45 лет</span></span></label>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="question">
+      <div class="q-label">
+        <span class="q-num">D3</span>
+        <span class="id-text">Tingkat Pendidikan Terakhir</span>
+        <span class="ru-text">Уровень образования</span>
+      </div>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="d3" value="SMA">
+          <span><span class="id-text">SMA / Sederajat</span><span class="ru-text">Среднее / Среднее специальное</span></span></label>
+        <label class="opt-label"><input type="radio" name="d3" value="D3">
+          <span><span class="id-text">Diploma (D1–D3)</span><span class="ru-text">Неполное высшее</span></span></label>
+        <label class="opt-label"><input type="radio" name="d3" value="S1">
+          <span><span class="id-text">Sarjana (S1)</span><span class="ru-text">Бакалавриат (S1)</span></span></label>
+        <label class="opt-label"><input type="radio" name="d3" value="S2">
+          <span><span class="id-text">Magister (S2)</span><span class="ru-text">Магистратура (S2)</span></span></label>
+        <label class="opt-label"><input type="radio" name="d3" value="S3">
+          <span><span class="id-text">Doktor (S3)</span><span class="ru-text">Докторантура (S3)</span></span></label>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="question">
+      <div class="q-label">
+        <span class="q-num">D4</span>
+        <span class="id-text">Bidang Studi / Profesi</span>
+        <span class="ru-text">Область обучения / Профессия</span>
+      </div>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="d4" value="HI">
+          <span><span class="id-text">Hubungan Internasional / Ilmu Politik</span><span class="ru-text">Международные отношения / Политология</span></span></label>
+        <label class="opt-label"><input type="radio" name="d4" value="Hukum">
+          <span><span class="id-text">Hukum</span><span class="ru-text">Юриспруденция</span></span></label>
+        <label class="opt-label"><input type="radio" name="d4" value="Ekonomi">
+          <span><span class="id-text">Ekonomi / Bisnis</span><span class="ru-text">Экономика / Бизнес</span></span></label>
+        <label class="opt-label"><input type="radio" name="d4" value="Komunikasi">
+          <span><span class="id-text">Ilmu Komunikasi / Jurnalistik</span><span class="ru-text">Коммуникация / Журналистика</span></span></label>
+        <label class="opt-label"><input type="radio" name="d4" value="Pendidikan">
+          <span><span class="id-text">Pendidikan / Akademisi</span><span class="ru-text">Педагогика / Академическая сфера</span></span></label>
+        <label class="opt-label"><input type="radio" name="d4" value="Teknik">
+          <span><span class="id-text">Teknik / Sains</span><span class="ru-text">Технические / Естественные науки</span></span></label>
+        <label class="opt-label"><input type="radio" name="d4" value="Lain">
+          <span><span class="id-text">Lainnya</span><span class="ru-text">Другое</span></span></label>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="question">
+      <div class="q-label">
+        <span class="q-num">D5</span>
+        <span class="id-text">Domisili saat ini</span>
+        <span class="ru-text">Текущее место проживания</span>
+      </div>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="d5" value="Jakarta"><span>Jakarta</span></label>
+        <label class="opt-label"><input type="radio" name="d5" value="Jawa">
+          <span><span class="id-text">Jawa (selain Jakarta)</span><span class="ru-text">Ява (кроме Джакарты)</span></span></label>
+        <label class="opt-label"><input type="radio" name="d5" value="Sumatera"><span>Sumatera / Суматра</span></label>
+        <label class="opt-label"><input type="radio" name="d5" value="Kalimantan"><span>Kalimantan / Калимантан</span></label>
+        <label class="opt-label"><input type="radio" name="d5" value="Sulawesi"><span>Sulawesi / Сулавеси</span></label>
+        <label class="opt-label"><input type="radio" name="d5" value="Bali"><span>Bali / Nusa Tenggara / Бали</span></label>
+        <label class="opt-label"><input type="radio" name="d5" value="Papua"><span>Papua / Maluku / Папуа</span></label>
+        <label class="opt-label"><input type="radio" name="d5" value="Rusia">
+          <span><span class="id-text">Sedang berada di Rusia</span><span class="ru-text">В настоящее время в России</span></span></label>
+        <label class="opt-label"><input type="radio" name="d5" value="Lain">
+          <span><span class="id-text">Lainnya</span><span class="ru-text">Другое</span></span></label>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="question">
+      <div class="q-label">
+        <span class="q-num">D6</span>
+        <span class="id-text">Apakah Anda pernah atau sedang menempuh studi di Rusia?</span>
+        <span class="ru-text">Учились ли вы когда-либо в России или учитесь сейчас?</span>
+      </div>
+      <div class="options">
+        <label class="opt-label"><input type="radio" name="d6" value="Sekarang">
+          <span><span class="id-text">Ya, saat ini sedang studi di Rusia</span><span class="ru-text">Да, учусь в России сейчас</span></span></label>
+        <label class="opt-label"><input type="radio" name="d6" value="Pernah">
+          <span><span class="id-text">Ya, pernah studi di Rusia (sudah kembali)</span><span class="ru-text">Да, учился(-ась) в России (уже вернулся(-ась))</span></span></label>
+        <label class="opt-label"><input type="radio" name="d6" value="Tidak">
+          <span><span class="id-text">Tidak pernah</span><span class="ru-text">Никогда не учился(-ась)</span></span></label>
+      </div>
+    </div>
+
+    <div class="question" style="padding-left:18px;border-left:3px solid var(--border);">
+      <div class="q-label">
+        <span class="q-num">D6a</span>
+        <span class="id-text">Berapa lama tinggal di Rusia?</span>
+        <span class="ru-text">Как долго вы находились / находитесь в России?</span>
+        <span class="badge b-opt"><span class="id-text">Opsional</span><span class="ru-text">Необязательно</span></span>
+      </div>
+      <div class="options row">
+        <label class="opt-label"><input type="radio" name="d6a" value="<1">
+          <span><span class="id-text">&lt; 1 tahun</span><span class="ru-text">&lt; 1 года</span></span></label>
+        <label class="opt-label"><input type="radio" name="d6a" value="1-2">
+          <span><span class="id-text">1–2 tahun</span><span class="ru-text">1–2 года</span></span></label>
+        <label class="opt-label"><input type="radio" name="d6a" value="3-4">
+          <span><span class="id-text">3–4 tahun</span><span class="ru-text">3–4 года</span></span></label>
+        <label class="opt-label"><input type="radio" name="d6a" value="5+">
+          <span><span class="id-text">5 tahun+</span><span class="ru-text">5 лет и более</span></span></label>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SEC 2 — INDEPENDENT VARIABLE -->
+<!-- ══════════════════════════════════════════ -->
+<div id="sec2">
+  <div class="sec-header">
+    <div class="sec-num">
+      <span class="id-text">Bagian III — Variabel Independen</span>
+      <span class="ru-text">Раздел III — Независимая переменная</span>
+    </div>
+    <h2>
+      <span class="id-text">Tingkat Eksposur terhadap Program Diplomasi Budaya Rusia</span>
+      <span class="ru-text">Уровень вовлечённости в программы культурной дипломатии России</span>
+    </h2>
+    <p>
+      <span class="id-text">Tandai kolom yang sesuai dengan frekuensi pengalaman Anda.</span>
+      <span class="ru-text">Отметьте столбец, соответствующий частоте вашего опыта.</span>
+    </p>
+  </div>
+  <div class="card">
+
+    <!-- SEKSI A -->
+    <div class="sub-title">
+      <span class="id-text">Seksi A — Program Pendidikan &amp; Pertukaran</span>
+      <span class="ru-text">Секция A — Образовательные и обменные программы</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="freq-table">
+        <thead><tr>
+          <th><span class="id-text">Pernyataan</span><span class="ru-text">Утверждение</span></th>
+          <th><span class="id-text">Tidak Pernah</span><span class="ru-text">Никогда</span></th>
+          <th><span class="id-text">1–2 kali</span><span class="ru-text">1–2 раза</span></th>
+          <th><span class="id-text">3–5 kali</span><span class="ru-text">3–5 раз</span></th>
+          <th><span class="id-text">&gt;5 kali</span><span class="ru-text">&gt;5 раз</span></th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="q-num">A1</span> <span class="id-text">Saya pernah menghadiri kelas atau kursus bahasa Rusia</span><span class="ru-text">Я посещал(-а) уроки или курсы русского языка</span></td>
+            <td><input type="radio" name="a1" value="0"></td><td><input type="radio" name="a1" value="1"></td><td><input type="radio" name="a1" value="2"></td><td><input type="radio" name="a1" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">A2</span> <span class="id-text">Saya pernah mengikuti program pertukaran pelajar ke Rusia</span><span class="ru-text">Я участвовал(-а) в программе студенческого обмена с Россией</span></td>
+            <td><input type="radio" name="a2" value="0"></td><td><input type="radio" name="a2" value="1"></td><td><input type="radio" name="a2" value="2"></td><td><input type="radio" name="a2" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">A3</span> <span class="id-text">Saya pernah berinteraksi langsung dengan warga negara Rusia</span><span class="ru-text">Я непосредственно общался(-ась) с гражданами России</span></td>
+            <td><input type="radio" name="a3" value="0"></td><td><input type="radio" name="a3" value="1"></td><td><input type="radio" name="a3" value="2"></td><td><input type="radio" name="a3" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">A4</span> <span class="id-text">Saya pernah mengikuti seminar atau konferensi yang melibatkan narasumber dari Rusia</span><span class="ru-text">Я участвовал(-а) в семинарах или конференциях с участием российских спикеров</span></td>
+            <td><input type="radio" name="a4" value="0"></td><td><input type="radio" name="a4" value="1"></td><td><input type="radio" name="a4" value="2"></td><td><input type="radio" name="a4" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">A5</span> <span class="id-text">Saya pernah membaca literatur ilmiah atau buku yang ditulis oleh akademisi Rusia</span><span class="ru-text">Я читал(-а) научную литературу или книги российских учёных</span></td>
+            <td><input type="radio" name="a5" value="0"></td><td><input type="radio" name="a5" value="1"></td><td><input type="radio" name="a5" value="2"></td><td><input type="radio" name="a5" value="3"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="div">
+
+    <!-- SEKSI B -->
+    <div class="sub-title">
+      <span class="id-text">Seksi B — Acara &amp; Festival Budaya</span>
+      <span class="ru-text">Секция B — Культурные мероприятия и фестивали</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="freq-table">
+        <thead><tr>
+          <th><span class="id-text">Pernyataan</span><span class="ru-text">Утверждение</span></th>
+          <th><span class="id-text">Tidak Pernah</span><span class="ru-text">Никогда</span></th>
+          <th><span class="id-text">1–2 kali</span><span class="ru-text">1–2 раза</span></th>
+          <th><span class="id-text">3–5 kali</span><span class="ru-text">3–5 раз</span></th>
+          <th><span class="id-text">&gt;5 kali</span><span class="ru-text">&gt;5 раз</span></th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="q-num">B1</span> <span class="id-text">Saya pernah menghadiri festival atau acara kebudayaan Rusia</span><span class="ru-text">Я посещал(-а) российские культурные фестивали или мероприятия</span></td>
+            <td><input type="radio" name="b1" value="0"></td><td><input type="radio" name="b1" value="1"></td><td><input type="radio" name="b1" value="2"></td><td><input type="radio" name="b1" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">B2</span> <span class="id-text">Saya pernah menghadiri pameran seni atau foto dari Rusia</span><span class="ru-text">Я посещал(-а) художественные или фотовыставки из России</span></td>
+            <td><input type="radio" name="b2" value="0"></td><td><input type="radio" name="b2" value="1"></td><td><input type="radio" name="b2" value="2"></td><td><input type="radio" name="b2" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">B3</span> <span class="id-text">Saya pernah menyaksikan pertunjukan seni (musik, tari, teater) dari Rusia</span><span class="ru-text">Я смотрел(-а) выступления российских артистов (музыка, танец, театр)</span></td>
+            <td><input type="radio" name="b3" value="0"></td><td><input type="radio" name="b3" value="1"></td><td><input type="radio" name="b3" value="2"></td><td><input type="radio" name="b3" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">B4</span> <span class="id-text">Saya pernah menghadiri acara di RCSC Jakarta / Pusat Budaya Rusia</span><span class="ru-text">Я посещал(-а) мероприятия в РЦНК Джакарта / Российском культурном центре</span></td>
+            <td><input type="radio" name="b4" value="0"></td><td><input type="radio" name="b4" value="1"></td><td><input type="radio" name="b4" value="2"></td><td><input type="radio" name="b4" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">B5</span> <span class="id-text">Saya pernah mencicipi kuliner khas Rusia dalam konteks acara budaya</span><span class="ru-text">Я пробовал(-а) русскую кухню в рамках культурных мероприятий</span></td>
+            <td><input type="radio" name="b5" value="0"></td><td><input type="radio" name="b5" value="1"></td><td><input type="radio" name="b5" value="2"></td><td><input type="radio" name="b5" value="3"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="div">
+
+    <!-- SEKSI C -->
+    <div class="sub-title">
+      <span class="id-text">Seksi C — Media &amp; Konten Digital</span>
+      <span class="ru-text">Секция C — СМИ и цифровой контент</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="freq-table">
+        <thead><tr>
+          <th><span class="id-text">Pernyataan</span><span class="ru-text">Утверждение</span></th>
+          <th><span class="id-text">Tidak Pernah</span><span class="ru-text">Никогда</span></th>
+          <th><span class="id-text">Jarang</span><span class="ru-text">Редко</span></th>
+          <th><span class="id-text">Kadang</span><span class="ru-text">Иногда</span></th>
+          <th><span class="id-text">Sering</span><span class="ru-text">Часто</span></th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="q-num">C1</span> <span class="id-text">Saya mengonsumsi berita tentang Rusia dari media arus utama</span><span class="ru-text">Я потребляю новости о России из ведущих СМИ</span></td>
+            <td><input type="radio" name="c1" value="0"></td><td><input type="radio" name="c1" value="1"></td><td><input type="radio" name="c1" value="2"></td><td><input type="radio" name="c1" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">C2</span> <span class="id-text">Saya mengonsumsi konten dari media Rusia (RT, Sputnik, dll.)</span><span class="ru-text">Я потребляю контент из российских СМИ (RT, Sputnik и др.)</span></td>
+            <td><input type="radio" name="c2" value="0"></td><td><input type="radio" name="c2" value="1"></td><td><input type="radio" name="c2" value="2"></td><td><input type="radio" name="c2" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">C3</span> <span class="id-text">Saya menonton film atau serial dari Rusia</span><span class="ru-text">Я смотрю российские фильмы или сериалы</span></td>
+            <td><input type="radio" name="c3" value="0"></td><td><input type="radio" name="c3" value="1"></td><td><input type="radio" name="c3" value="2"></td><td><input type="radio" name="c3" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">C4</span> <span class="id-text">Saya mengikuti konten media sosial tentang kehidupan di Rusia (YouTube, TikTok, Instagram)</span><span class="ru-text">Я слежу за контентом в соцсетях о жизни в России (YouTube, TikTok, Instagram)</span></td>
+            <td><input type="radio" name="c4" value="0"></td><td><input type="radio" name="c4" value="1"></td><td><input type="radio" name="c4" value="2"></td><td><input type="radio" name="c4" value="3"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">C5</span> <span class="id-text">Saya mengikuti konten yang dibuat oleh mahasiswa Indonesia di Rusia</span><span class="ru-text">Я слежу за контентом индонезийских студентов, учащихся в России</span></td>
+            <td><input type="radio" name="c5" value="0"></td><td><input type="radio" name="c5" value="1"></td><td><input type="radio" name="c5" value="2"></td><td><input type="radio" name="c5" value="3"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="div">
+
+    <!-- SEKSI D -->
+    <div class="sub-title">
+      <span class="id-text">Seksi D — Pariwisata &amp; Interaksi Keagamaan</span>
+      <span class="ru-text">Секция D — Туризм и религиозное взаимодействие</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="yn-table">
+        <thead><tr>
+          <th><span class="id-text">Pernyataan</span><span class="ru-text">Утверждение</span></th>
+          <th><span class="id-text">Ya</span><span class="ru-text">Да</span></th>
+          <th><span class="id-text">Tidak</span><span class="ru-text">Нет</span></th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="q-num">P1</span> <span class="id-text">Saya pernah mengunjungi Rusia sebagai wisatawan</span><span class="ru-text">Я посещал(-а) Россию как турист</span></td>
+            <td><input type="radio" name="p1" value="Y"></td><td><input type="radio" name="p1" value="N"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">P2</span> <span class="id-text">Saya memiliki teman dekat yang merupakan warga negara Rusia</span><span class="ru-text">У меня есть близкие друзья — граждане России</span></td>
+            <td><input type="radio" name="p2" value="Y"></td><td><input type="radio" name="p2" value="N"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">P3</span> <span class="id-text">Saya pernah berinteraksi dengan komunitas Muslim di Rusia (Tatar, Chechen, dll.)</span><span class="ru-text">Я общался(-ась) с мусульманскими общинами в России (татары, чеченцы и др.)</span></td>
+            <td><input type="radio" name="p3" value="Y"></td><td><input type="radio" name="p3" value="N"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">P4</span> <span class="id-text">Saya pernah mengonsumsi produk wisata halal yang berkaitan dengan Rusia (mis. wisata ke Kazan)</span><span class="ru-text">Я пользовался(-ась) халяль-туристическими продуктами, связанными с Россией (напр., Казань)</span></td>
+            <td><input type="radio" name="p4" value="Y"></td><td><input type="radio" name="p4" value="N"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <span class="id-text">Jika P1 = Ya, kota yang dikunjungi:</span>
+      <span class="ru-text">Если P1 = Да, посещённые города:</span>
+    </div>
+    <div class="options row" style="margin-top:9px;">
+      <label class="opt-label"><input type="checkbox" name="kota" value="Moskow"><span>Moskow / Москва</span></label>
+      <label class="opt-label"><input type="checkbox" name="kota" value="SPB"><span>St. Petersburg / Санкт-Петербург</span></label>
+      <label class="opt-label"><input type="checkbox" name="kota" value="Kazan"><span>Kazan / Казань</span></label>
+      <label class="opt-label"><input type="checkbox" name="kota" value="Lain">
+        <span><span class="id-text">Lainnya</span><span class="ru-text">Другой</span></span></label>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SEC 3 — MEDIATING VARIABLE -->
+<!-- ══════════════════════════════════════════ -->
+<div id="sec3">
+  <div class="sec-header green">
+    <div class="sec-num">
+      <span class="id-text">Bagian IV — Variabel Mediasi</span>
+      <span class="ru-text">Раздел IV — Медиирующая переменная</span>
+    </div>
+    <h2>
+      <span class="id-text">Resonansi Kultural</span>
+      <span class="ru-text">Культурный резонанс</span>
+    </h2>
+    <p>
+      <span class="id-text">Skala 1 (Sangat Tidak Setuju) — 5 (Sangat Setuju)</span>
+      <span class="ru-text">Шкала 1 (Категорически не согласен) — 5 (Полностью согласен)</span>
+    </p>
+  </div>
+  <div class="card">
+    <div class="scale-legend">
+      <span><span class="id-text">1 = Sangat Tidak Setuju</span><span class="ru-text">1 = Категорически не согласен</span></span>
+      <span><span class="id-text">3 = Netral</span><span class="ru-text">3 = Нейтрально</span></span>
+      <span><span class="id-text">5 = Sangat Setuju</span><span class="ru-text">5 = Полностью согласен</span></span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="likert-table">
+        <thead><tr>
+          <th><span class="id-text">Pernyataan</span><span class="ru-text">Утверждение</span></th>
+          <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="q-num">M1</span> <span class="id-text">Budaya Rusia memiliki nilai-nilai yang relevan dan dapat dipelajari oleh masyarakat Indonesia</span><span class="ru-text">Российская культура несёт ценности, актуальные и полезные для индонезийского общества</span></td>
+            <td><input type="radio" name="m1" value="1"></td><td><input type="radio" name="m1" value="2"></td><td><input type="radio" name="m1" value="3"></td><td><input type="radio" name="m1" value="4"></td><td><input type="radio" name="m1" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">M2</span> <span class="id-text">Program kebudayaan Rusia yang saya ketahui terasa autentik dan tidak bersifat propaganda</span><span class="ru-text">Известные мне российские культурные программы кажутся подлинными, а не пропагандистскими</span></td>
+            <td><input type="radio" name="m2" value="1"></td><td><input type="radio" name="m2" value="2"></td><td><input type="radio" name="m2" value="3"></td><td><input type="radio" name="m2" value="4"></td><td><input type="radio" name="m2" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">M3</span> <span class="id-text">Terdapat kesamaan nilai antara budaya Indonesia dan Rusia yang membuat saya merasa terhubung</span><span class="ru-text">Я ощущаю схожесть ценностей индонезийской и российской культур</span></td>
+            <td><input type="radio" name="m3" value="1"></td><td><input type="radio" name="m3" value="2"></td><td><input type="radio" name="m3" value="3"></td><td><input type="radio" name="m3" value="4"></td><td><input type="radio" name="m3" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">M4</span> <span class="id-text">Interaksi budaya antara Indonesia dan Rusia bersifat setara dan saling menguntungkan</span><span class="ru-text">Культурное взаимодействие между Индонезией и Россией является равноправным и взаимовыгодным</span></td>
+            <td><input type="radio" name="m4" value="1"></td><td><input type="radio" name="m4" value="2"></td><td><input type="radio" name="m4" value="3"></td><td><input type="radio" name="m4" value="4"></td><td><input type="radio" name="m4" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">M5</span> <span class="id-text">Seni dan budaya Rusia (sastra, musik, film, tari) memiliki daya tarik estetis yang tinggi bagi saya</span><span class="ru-text">Российское искусство (литература, музыка, кино, танец) обладает для меня высокой эстетической ценностью</span></td>
+            <td><input type="radio" name="m5" value="1"></td><td><input type="radio" name="m5" value="2"></td><td><input type="radio" name="m5" value="3"></td><td><input type="radio" name="m5" value="4"></td><td><input type="radio" name="m5" value="5"></td>
+          </tr>
+          <tr class="reversed">
+            <td><span class="q-num">M6</span> <span class="id-text">Hubungan budaya Indonesia-Rusia lebih banyak didorong oleh Rusia daripada Indonesia</span><span class="ru-text">Культурные отношения Индонезии и России инициируются преимущественно российской стороной</span> <span class="rev-note">⚠️ <span class="id-text">item terbalik</span><span class="ru-text">обратный пункт</span></span></td>
+            <td><input type="radio" name="m6" value="1"></td><td><input type="radio" name="m6" value="2"></td><td><input type="radio" name="m6" value="3"></td><td><input type="radio" name="m6" value="4"></td><td><input type="radio" name="m6" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">M7</span> <span class="id-text">Nilai-nilai Islam di Rusia (khususnya Islam Tatar di Kazan) terasa dekat dengan nilai-nilai Islam di Indonesia</span><span class="ru-text">Исламские ценности в России (особенно татарский ислам в Казани) близки исламским ценностям Индонезии</span></td>
+            <td><input type="radio" name="m7" value="1"></td><td><input type="radio" name="m7" value="2"></td><td><input type="radio" name="m7" value="3"></td><td><input type="radio" name="m7" value="4"></td><td><input type="radio" name="m7" value="5"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SEC 4 — DEPENDENT VARIABLE -->
+<!-- ══════════════════════════════════════════ -->
+<div id="sec4">
+  <div class="sec-header red">
+    <div class="sec-num">
+      <span class="id-text">Bagian V — Variabel Dependen</span>
+      <span class="ru-text">Раздел V — Зависимая переменная</span>
+    </div>
+    <h2>
+      <span class="id-text">Persepsi terhadap Rusia sebagai Mitra Strategis Indonesia</span>
+      <span class="ru-text">Восприятие России как стратегического партнёра Индонезии</span>
+    </h2>
+    <p>
+      <span class="id-text">Skala 1 (Sangat Tidak Setuju) — 5 (Sangat Setuju)</span>
+      <span class="ru-text">Шкала 1 (Категорически не согласен) — 5 (Полностью согласен)</span>
+    </p>
+  </div>
+  <div class="card">
+
+    <!-- E -->
+    <div class="sub-title">
+      <span class="id-text">Seksi E — Persepsi Citra Rusia secara Umum</span>
+      <span class="ru-text">Секция E — Общее восприятие образа России</span>
+    </div>
+    <div class="scale-legend">
+      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="likert-table">
+        <thead><tr>
+          <th><span class="id-text">Pernyataan</span><span class="ru-text">Утверждение</span></th>
+          <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="q-num">E1</span> <span class="id-text">Saya memiliki kesan positif secara umum terhadap Rusia sebagai sebuah negara</span><span class="ru-text">В целом у меня сложилось положительное впечатление о России как государстве</span></td>
+            <td><input type="radio" name="e1" value="1"></td><td><input type="radio" name="e1" value="2"></td><td><input type="radio" name="e1" value="3"></td><td><input type="radio" name="e1" value="4"></td><td><input type="radio" name="e1" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">E2</span> <span class="id-text">Saya menganggap masyarakat Rusia sebagai bangsa yang ramah dan terbuka</span><span class="ru-text">Я считаю россиян дружелюбным и открытым народом</span></td>
+            <td><input type="radio" name="e2" value="1"></td><td><input type="radio" name="e2" value="2"></td><td><input type="radio" name="e2" value="3"></td><td><input type="radio" name="e2" value="4"></td><td><input type="radio" name="e2" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">E3</span> <span class="id-text">Saya memandang Rusia sebagai negara yang kaya akan warisan budaya dan peradaban</span><span class="ru-text">Я рассматриваю Россию как страну, богатую культурным наследием и цивилизацией</span></td>
+            <td><input type="radio" name="e3" value="1"></td><td><input type="radio" name="e3" value="2"></td><td><input type="radio" name="e3" value="3"></td><td><input type="radio" name="e3" value="4"></td><td><input type="radio" name="e3" value="5"></td>
+          </tr>
+          <tr class="reversed">
+            <td><span class="q-num">E4</span> <span class="id-text">Liputan media yang saya konsumsi tentang Rusia cenderung memberikan kesan negatif</span><span class="ru-text">Медиаконтент о России, который я потребляю, как правило формирует негативное впечатление</span> <span class="rev-note">⚠️ <span class="id-text">item terbalik</span><span class="ru-text">обратный пункт</span></span></td>
+            <td><input type="radio" name="e4" value="1"></td><td><input type="radio" name="e4" value="2"></td><td><input type="radio" name="e4" value="3"></td><td><input type="radio" name="e4" value="4"></td><td><input type="radio" name="e4" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">E5</span> <span class="id-text">Saya membedakan antara kebijakan pemerintah Rusia dan budaya masyarakat Rusia dalam penilaian saya</span><span class="ru-text">Я разграничиваю политику российского правительства и культуру российского общества в своих оценках</span></td>
+            <td><input type="radio" name="e5" value="1"></td><td><input type="radio" name="e5" value="2"></td><td><input type="radio" name="e5" value="3"></td><td><input type="radio" name="e5" value="4"></td><td><input type="radio" name="e5" value="5"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="div">
+
+    <!-- F -->
+    <div class="sub-title">
+      <span class="id-text">Seksi F — Hubungan Bilateral Indonesia-Rusia</span>
+      <span class="ru-text">Секция F — Двусторонние отношения Индонезии и России</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="likert-table">
+        <thead><tr>
+          <th><span class="id-text">Pernyataan</span><span class="ru-text">Утверждение</span></th>
+          <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="q-num">F1</span> <span class="id-text">Saya mendukung penguatan hubungan diplomatik antara Indonesia dan Rusia</span><span class="ru-text">Я поддерживаю укрепление дипломатических отношений между Индонезией и Россией</span></td>
+            <td><input type="radio" name="f1" value="1"></td><td><input type="radio" name="f1" value="2"></td><td><input type="radio" name="f1" value="3"></td><td><input type="radio" name="f1" value="4"></td><td><input type="radio" name="f1" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">F2</span> <span class="id-text">Saya menganggap Rusia sebagai mitra strategis yang penting bagi Indonesia di era multipolar</span><span class="ru-text">Я считаю Россию важным стратегическим партнёром Индонезии в многополярную эпоху</span></td>
+            <td><input type="radio" name="f2" value="1"></td><td><input type="radio" name="f2" value="2"></td><td><input type="radio" name="f2" value="3"></td><td><input type="radio" name="f2" value="4"></td><td><input type="radio" name="f2" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">F3</span> <span class="id-text">Kerja sama budaya antara Indonesia dan Rusia bermanfaat bagi kedua negara</span><span class="ru-text">Культурное сотрудничество между Индонезией и Россией выгодно обеим странам</span></td>
+            <td><input type="radio" name="f3" value="1"></td><td><input type="radio" name="f3" value="2"></td><td><input type="radio" name="f3" value="3"></td><td><input type="radio" name="f3" value="4"></td><td><input type="radio" name="f3" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">F4</span> <span class="id-text">Saya mendukung peningkatan program pertukaran pelajar antara Indonesia dan Rusia</span><span class="ru-text">Я поддерживаю расширение программ студенческого обмена между Индонезией и Россией</span></td>
+            <td><input type="radio" name="f4" value="1"></td><td><input type="radio" name="f4" value="2"></td><td><input type="radio" name="f4" value="3"></td><td><input type="radio" name="f4" value="4"></td><td><input type="radio" name="f4" value="5"></td>
+          </tr>
+          <tr class="reversed">
+            <td><span class="q-num">F5</span> <span class="id-text">Konflik Rusia-Ukraina mempengaruhi pandangan saya secara negatif terhadap Rusia sebagai mitra</span><span class="ru-text">Российско-украинский конфликт негативно повлиял на моё отношение к России как к партнёру</span> <span class="rev-note">⚠️ <span class="id-text">item terbalik</span><span class="ru-text">обратный пункт</span></span></td>
+            <td><input type="radio" name="f5" value="1"></td><td><input type="radio" name="f5" value="2"></td><td><input type="radio" name="f5" value="3"></td><td><input type="radio" name="f5" value="4"></td><td><input type="radio" name="f5" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">F6</span> <span class="id-text">Diplomasi budaya dapat memperkuat hubungan Indonesia-Rusia meskipun ada perbedaan geopolitik</span><span class="ru-text">Культурная дипломатия способна укрепить отношения Индонезии и России вопреки геополитическим разногласиям</span></td>
+            <td><input type="radio" name="f6" value="1"></td><td><input type="radio" name="f6" value="2"></td><td><input type="radio" name="f6" value="3"></td><td><input type="radio" name="f6" value="4"></td><td><input type="radio" name="f6" value="5"></td>
+          </tr>
+          <tr>
+            <td><span class="q-num">F7</span> <span class="id-text">Indonesia perlu mempertahankan prinsip bebas-aktif dalam hubungannya dengan Rusia, terlepas dari tekanan pihak lain</span><span class="ru-text">Индонезия должна придерживаться принципа «свободы и активности» в отношениях с Россией, невзирая на внешнее давление</span></td>
+            <td><input type="radio" name="f7" value="1"></td><td><input type="radio" name="f7" value="2"></td><td><input type="radio" name="f7" value="3"></td><td><input type="radio" name="f7" value="4"></td><td><input type="radio" name="f7" value="5"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SEC 5 — OPEN QUESTIONS -->
+<!-- ══════════════════════════════════════════ -->
+<div id="sec5">
+  <div class="sec-header gold">
+    <div class="sec-num">
+      <span class="id-text">Bagian VI — Opsional</span>
+      <span class="ru-text">Раздел VI — Необязательный</span>
+    </div>
+    <h2>
+      <span class="id-text">Pertanyaan Terbuka</span>
+      <span class="ru-text">Открытые вопросы</span>
+    </h2>
+    <p>
+      <span class="id-text">Jawaban Anda sangat berharga untuk memperkaya analisis kualitatif.</span>
+      <span class="ru-text">Ваши ответы важны для обогащения качественного анализа исследования.</span>
+    </p>
+  </div>
+  <div class="card">
+    <div class="question">
+      <div class="q-label">
+        <span class="q-num">T1</span>
+        <span class="id-text">Menurut Anda, apa aspek budaya Rusia yang paling menarik atau paling berkesan bagi masyarakat Indonesia?</span>
+        <span class="ru-text">По вашему мнению, какой аспект российской культуры наиболее привлекателен или запоминается для индонезийцев?</span>
+        <span class="badge b-opt"><span class="id-text">Opsional</span><span class="ru-text">Необяз.</span></span>
+      </div>
+      <textarea id="t1" placeholder="..."></textarea>
+    </div>
+    <hr class="div">
+    <div class="question">
+      <div class="q-label">
+        <span class="q-num">T2</span>
+        <span class="id-text">Apa hambatan terbesar dalam pengembangan hubungan budaya Indonesia-Rusia saat ini?</span>
+        <span class="ru-text">Каков, на ваш взгляд, главный барьер в развитии культурных связей между Индонезией и Россией?</span>
+        <span class="badge b-opt"><span class="id-text">Opsional</span><span class="ru-text">Необяз.</span></span>
+      </div>
+      <textarea id="t2" placeholder="..."></textarea>
+    </div>
+    <hr class="div">
+    <div class="question">
+      <div class="q-label">
+        <span class="q-num">T3</span>
+        <span class="id-text">Program diplomasi budaya apa yang paling efektif untuk meningkatkan pemahaman masyarakat Indonesia tentang Rusia (atau sebaliknya)?</span>
+        <span class="ru-text">Какие программы культурной дипломатии наиболее эффективны для улучшения взаимопонимания между Индонезией и Россией?</span>
+        <span class="badge b-opt"><span class="id-text">Opsional</span><span class="ru-text">Необяз.</span></span>
+      </div>
+      <textarea id="t3" placeholder="..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SEC 6 — CLOSING -->
+<!-- ══════════════════════════════════════════ -->
+<div id="sec6">
+  <div class="sec-header dark2">
+    <div class="sec-num">
+      <span class="id-text">Bagian VII — Penutup</span>
+      <span class="ru-text">Раздел VII — Заключение</span>
+    </div>
+    <h2>
+      <span class="id-text">Informasi Kontak</span>
+      <span class="ru-text">Контактная информация</span>
+    </h2>
+    <p>
+      <span class="id-text">Bersifat opsional. Untuk keperluan wawancara lanjutan.</span>
+      <span class="ru-text">Необязательно. Для возможного последующего интервью.</span>
+    </p>
+  </div>
+  <div class="card">
+    <p style="font-size:13.5px;line-height:1.8;color:#4a4035;margin-bottom:18px;">
+      <span class="id-text">Terima kasih telah meluangkan waktu untuk mengisi kuesioner ini. Jika Anda bersedia dihubungi lebih lanjut, silakan cantumkan kontak Anda.</span>
+      <span class="ru-text">Благодарим вас за участие в исследовании. Если вы готовы к дальнейшему контакту, пожалуйста, укажите свои данные.</span>
+    </p>
+    <div class="contact-grid">
+      <div>
+        <label>
+          <span class="id-text">Nama</span>
+          <span class="ru-text">Имя</span>
+          <span class="badge b-opt"><span class="id-text">Opsional</span><span class="ru-text">Необяз.</span></span>
+        </label>
+        <input type="text" id="cname" class="text-input" placeholder="...">
+      </div>
+      <div>
+        <label>
+          Email
+          <span class="badge b-opt"><span class="id-text">Opsional</span><span class="ru-text">Необяз.</span></span>
+        </label>
+        <input type="email" id="cemail" class="text-input" placeholder="email@...">
+      </div>
+    </div>
+  </div>
+
+
+
+</div>
+
+<!-- ══ SUBMIT ══ -->
+<div class="submit-section">
+  <button class="submit-btn" onclick="handleSubmit()">
+    <span class="id-text">Kirim Jawaban →</span>
+    <span class="ru-text">Отправить ответы →</span>
+  </button>
+  <p class="submit-note">
+    <span class="id-text">Data Anda terlindungi dan hanya digunakan untuk keperluan akademis.</span>
+    <span class="ru-text">Ваши данные защищены и используются исключительно в научных целях.</span>
+  </p>
+</div>
+
+</div><!-- end main -->
+
+<div class="footer">
+  Vardana R.K. &nbsp;·&nbsp; Universitas Federal Kazan / Казанский Федеральный Университет &nbsp;·&nbsp; 2026<br>
+  <em>Institut Hubungan Internasional / Институт Международных Отношений</em>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// PASTE URL GOOGLE APPS SCRIPT ANDA DI SINI:
+// ═══════════════════════════════════════════
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyHIMZJVru5sdDFfRBQT_b4e4UikSyD0mswVMeVpcB2mgyHxOZQrn39ADa8qHoT6TFl/exec";
+
+// ── LANGUAGE SWITCHER ──
+let currentLang = 'id';
+function setLang(lang) {
+  currentLang = lang;
+  document.body.classList.toggle('ru', lang === 'ru');
+  document.getElementById('btnID').classList.toggle('active', lang === 'id');
+  document.getElementById('btnRU').classList.toggle('active', lang === 'ru');
+  document.documentElement.lang = lang === 'ru' ? 'ru' : 'id';
+}
+
+// ── PROGRESS & NAV DOTS ──
+const sectionIds = ['sec0','sec1','sec2','sec3','sec4','sec5','sec6'];
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+  document.getElementById('pbar').style.width = pct + '%';
+  const dots = document.querySelectorAll('.ndot');
+  let active = 0;
+  sectionIds.forEach((id,i) => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 130) active = i;
+  });
+  dots.forEach((d,i) => d.classList.toggle('on', i === active));
+});
+function goSec(i) {
+  const el = document.getElementById(sectionIds[i]);
+  if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ── COPY APPS SCRIPT ──
+function copyGAS() {
+  const code = document.getElementById('gasCode').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    alert(currentLang === 'ru'
+      ? '✅ Код скопирован! Вставьте его в Apps Script.'
+      : '✅ Kode berhasil disalin! Paste ke Apps Script.');
+  });
+}
+
+// ── COLLECT ALL ANSWERS ──
+function getVal(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : '';
+}
+function getCheckboxes(name) {
+  return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`))
+    .map(e => e.value).join(', ');
+}
+
+// ── VALIDATION ──
+const requiredFields = [
+  'd1','d2','d3','d4','d5','d6',
+  'a1','a2','a3','a4','a5',
+  'b1','b2','b3','b4','b5',
+  'c1','c2','c3','c4','c5',
+  'p1','p2','p3','p4',
+  'm1','m2','m3','m4','m5','m6','m7',
+  'e1','e2','e3','e4','e5',
+  'f1','f2','f3','f4','f5','f6','f7'
+];
+
+function handleSubmit() {
+  // Validate
+  const missing = requiredFields.filter(n => !getVal(n));
+  if (missing.length > 0) {
+    const msg = currentLang === 'ru'
+      ? `Пожалуйста, ответьте на все обязательные вопросы.\n\nПропущено: ${missing.slice(0,10).join(', ')}${missing.length>10?'…':''}\nВсего: ${missing.length} вопросов`
+      : `Mohon lengkapi semua jawaban.\n\nBelum dijawab: ${missing.slice(0,10).join(', ')}${missing.length>10?'…':''}\nTotal: ${missing.length} item`;
+    alert(msg);
+    return;
+  }
+
+  // Collect data
+  const payload = {
+    lang: currentLang,
+    d1: getVal('d1'), d2: getVal('d2'), d3: getVal('d3'),
+    d4: getVal('d4'), d5: getVal('d5'), d6: getVal('d6'), d6a: getVal('d6a'),
+    a1: getVal('a1'), a2: getVal('a2'), a3: getVal('a3'), a4: getVal('a4'), a5: getVal('a5'),
+    b1: getVal('b1'), b2: getVal('b2'), b3: getVal('b3'), b4: getVal('b4'), b5: getVal('b5'),
+    c1: getVal('c1'), c2: getVal('c2'), c3: getVal('c3'), c4: getVal('c4'), c5: getVal('c5'),
+    p1: getVal('p1'), p2: getVal('p2'), p3: getVal('p3'), p4: getVal('p4'),
+    kota: getCheckboxes('kota'),
+    m1: getVal('m1'), m2: getVal('m2'), m3: getVal('m3'), m4: getVal('m4'),
+    m5: getVal('m5'), m6: getVal('m6'), m7: getVal('m7'),
+    e1: getVal('e1'), e2: getVal('e2'), e3: getVal('e3'), e4: getVal('e4'), e5: getVal('e5'),
+    f1: getVal('f1'), f2: getVal('f2'), f3: getVal('f3'), f4: getVal('f4'),
+    f5: getVal('f5'), f6: getVal('f6'), f7: getVal('f7'),
+    t1: document.getElementById('t1').value,
+    t2: document.getElementById('t2').value,
+    t3: document.getElementById('t3').value,
+    cname: document.getElementById('cname').value,
+    cemail: document.getElementById('cemail').value
+  };
+
+  // If no script URL set, show demo confirmation
+  if (SCRIPT_URL === "") {
+    const msg = currentLang === 'ru'
+      ? '✅ Демо-режим: Ответы собраны!\n\nДля реальной отправки данных в Google Таблицы:\n1. Создайте Apps Script\n2. Вставьте URL в переменную SCRIPT_URL в этом файле'
+      : '✅ Mode Demo: Semua jawaban berhasil dikumpulkan!\n\nUntuk mengirim data ke Google Sheets:\n1. Buat Apps Script\n2. Paste URL ke variabel SCRIPT_URL di file HTML ini';
+    alert(msg);
+    console.log('📊 Data yang terkumpul:', payload);
+    return;
+  }
+
+  // Send to Google Sheets
+  const btn = document.querySelector('.submit-btn');
+  btn.textContent = currentLang === 'ru' ? 'Отправка...' : 'Mengirim...';
+  btn.disabled = true;
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    const msg = currentLang === 'ru'
+      ? '✅ Спасибо! Ваши ответы успешно отправлены.\n\nДанные сохранены в Google Таблицах.'
+      : '✅ Terima kasih! Jawaban Anda berhasil dikirim.\n\nData tersimpan di Google Sheets Anda.';
+    alert(msg);
+    btn.textContent = currentLang === 'ru' ? '✅ Отправлено' : '✅ Terkirim';
+  })
+  .catch(err => {
+    const msg = currentLang === 'ru'
+      ? 'Ошибка при отправке. Пожалуйста, проверьте подключение и URL скрипта.'
+      : 'Gagal mengirim. Periksa koneksi internet dan URL Apps Script.';
+    alert(msg);
+    btn.textContent = currentLang === 'ru' ? 'Отправить ответы →' : 'Kirim Jawaban →';
+    btn.disabled = false;
+  });
+}
+</script>
+</body>
+</html>
